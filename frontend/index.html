@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Workshop Finder</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 500px; margin: 40px auto; padding: 0 16px; }
+    input { width: 100%; padding: 10px; font-size: 16px; box-sizing: border-box; }
+    li { padding: 10px; margin-top: 8px; background: #f2f2f2; border-radius: 6px; list-style: none; }
+    ul { padding: 0; }
+  </style>
+</head>
+<body>
+  <h1>Workshop Finder</h1>
+  <input type="text" id="search" placeholder="Search workshop...">
+  <ul id="list"></ul>
+
+  <script>
+    // my 4th workshop is SQL
+    const workshops = ["Figma", "React", "Git", "SQL"];
+    const list = document.getElementById("list");
+    const search = document.getElementById("search");
+
+    function show(items) {
+      list.innerHTML = "";
+      for (const name of items) {
+        const li = document.createElement("li");
+        li.textContent = name;
+        list.appendChild(li);
+      }
+    }
+
+    search.addEventListener("input", function () {
+      const text = search.value.toLowerCase();
+      show(workshops.filter(w => w.toLowerCase().includes(text)));
+    });
+
+    show(workshops);
+  </script>
+</body>
+</html>
